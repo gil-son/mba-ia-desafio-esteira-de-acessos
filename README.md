@@ -219,7 +219,7 @@ uv run esteira-api         # API em http://localhost:8000
 |---|---|
 | `GOOGLE_API_KEY` | Chave do Google AI Studio (obrigatória). |
 | `GOOGLE_GENAI_USE_VERTEXAI` | `FALSE` para usar o AI Studio. |
-| `ESTEIRA_MODELO_EXTRATOR` | Modelo Gemini do extrator (padrão `gemini-2.0-flash`). |
+| `ESTEIRA_MODELO_EXTRATOR` | Modelo Gemini do extrator (padrão `gemini-3.8-flash`). |
 | `NIMBUS_SISTEMAS_URL` | Endereço dos sistemas (padrão `http://localhost:8100`). |
 | `NIMBUS_MCP_URL` | Endereço do diretório MCP (padrão `http://localhost:8765/mcp`). |
 | `ESTEIRA_PORTA` | Porta da API (padrão `8000`). |

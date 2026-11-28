@@ -30,7 +30,7 @@ URL_MCP = os.environ.get("NIMBUS_MCP_URL", "http://localhost:8765/mcp")
 
 # Modelos Gemini. Um para extrair (desenvolvimento/execução) e, se quiser,
 # outro para validar — a escolha fica a cargo de quem roda, via .env.
-MODELO_EXTRATOR = os.environ.get("ESTEIRA_MODELO_EXTRATOR", "gemini-2.0-flash")
+MODELO_EXTRATOR = os.environ.get("ESTEIRA_MODELO_EXTRATOR", "gemini-3.8-flash")
 
 # Chave do Google AI Studio (usada pelo ADK/google-genai).
 GOOGLE_API_KEY = os.environ.get("GOOGLE_API_KEY", "")
