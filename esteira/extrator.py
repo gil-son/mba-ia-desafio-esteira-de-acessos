@@ -108,16 +108,27 @@ class GeminiExtrator:
             app_name="esteira-extrator", user_id="rh", session_id=sid
         )
         msg = types.Content(role="user", parts=[types.Part(text=texto)])
-        async for _ in runner.run_async(user_id="rh", session_id=sid, new_message=msg):
-            pass
+        texto_final = ""
+        async for ev in runner.run_async(user_id="rh", session_id=sid, new_message=msg):
+            if ev.content and ev.content.parts:
+                for parte in ev.content.parts:
+                    if parte.text:
+                        texto_final = parte.text
         sessao = await runner.session_service.get_session(
             app_name="esteira-extrator", user_id="rh", session_id=sid
         )
+        # Com output_schema, a saída estruturada fica em state[output_key]; caímos
+        # para o texto do evento final se por algum motivo o state vier vazio.
         bruto = (sessao.state or {}).get("pedido_extraido")
         if isinstance(bruto, dict):
             return PedidoExtraido(**bruto)
-        if isinstance(bruto, str):
+        if isinstance(bruto, str) and bruto.strip():
             return PedidoExtraido.model_validate_json(bruto)
+        if texto_final.strip():
+            try:
+                return PedidoExtraido.model_validate_json(texto_final)
+            except ValueError:
+                pass
         return PedidoExtraido()
 
 
